@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: falabella-mcp-simple-gracia
+    runtime: python
+    plan: starter            # siempre activo. Firma HMAC en cada request, sin disco.
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: FALABELLA_USER_ID
+        sync: false           # tu UserID (email de la cuenta API) — pegar en Render
+      - key: FALABELLA_API_KEY
+        sync: false           # tu API Key (Settings / Manage Users) — pegar en Render
+      - key: FALABELLA_API_URL
+        value: https://sellercenter-api.falabella.com/
+      - key: MCP_AUTH_TOKEN
+        sync: false           # opcional, protege el endpoint MCP
